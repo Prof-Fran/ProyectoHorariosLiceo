@@ -44,6 +44,10 @@ window.Modulo_docentes = (() => {
             `<button class="btn btn-primary" id="btn-nuevo-doc">
                <i class="fa-solid fa-plus" aria-hidden="true"></i>
                Nuevo docente
+             </button>
+             <button class="btn btn-secondary" id="btn-exportar-doc">
+               <i class="fa-solid fa-download" aria-hidden="true"></i>
+               Exportar Docentes
              </button>`
           )}
 
@@ -73,6 +77,9 @@ window.Modulo_docentes = (() => {
 
     document.getElementById('btn-nuevo-doc')
       ?.addEventListener('click', _abrirFormularioNuevo);
+
+    document.getElementById('btn-exportar-doc')
+      ?.addEventListener('click', _exportarDocentesTxt);
 
     document.getElementById('doc-busqueda')
       ?.addEventListener('input', _filtrarDocentes);
@@ -177,6 +184,25 @@ window.Modulo_docentes = (() => {
     );
 
     _renderizarTabla();
+  }
+
+  function _exportarDocentesTxt() {
+    if (_docentesOriginal.length === 0) {
+      UI.mostrarToast('No hay docentes para exportar.', 'warning');
+      return;
+    }
+
+    const texto = _docentesOriginal.map(d => d.cedula).join(', ');
+    const blob  = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+    const url   = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href     = url;
+    a.download = 'Docentes.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    UI.mostrarToast(`Se exportaron ${_docentesOriginal.length} cédulas a "Docentes.txt".`, 'success');
   }
 
   function _manejarClickTabla(e) {

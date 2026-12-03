@@ -694,3 +694,199 @@ html, body {
 .font-semibold { font-weight: 600; }
 .font-bold     { font-weight: 700; }
 .truncate      { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Modal de Exportación Masiva de Horarios Docentes ───────── */
+.modal-card-xl {
+  max-width: 780px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card-xl .modal-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.exp-filtros-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.9rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+}
+
+.exp-filtros-selects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.exp-select-sm {
+  padding: 0.45rem 2rem 0.45rem 0.7rem;
+  font-size: var(--text-sm);
+}
+
+.exp-input-sm {
+  padding: 0.5rem 0.85rem 0.5rem 2.35rem;
+  font-size: var(--text-sm);
+}
+
+.exp-filtros-extras {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.exp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.exp-check-label input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.exp-barra-seleccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.exp-barra-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.exp-contador {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.exp-contador strong {
+  color: var(--accent-hover);
+}
+
+.exp-lista-docentes {
+  max-height: 270px;
+  min-height: 140px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.exp-docente-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.exp-docente-fila:last-child {
+  border-bottom: none;
+}
+
+.exp-docente-fila:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.exp-docente-fila.seleccionado {
+  background: var(--accent-subtle);
+}
+
+.exp-docente-check {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.exp-docente-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.exp-docente-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.exp-docente-nombre {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.exp-docente-cedula {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.exp-docente-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.exp-opciones-salida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  flex-wrap: wrap;
+}
+
+.exp-opcion-disposicion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.exp-opcion-disposicion select {
+  width: auto;
+  min-width: 210px;
+}
+
+@media (max-width: 640px) {
+  .exp-filtros-selects {
+    grid-template-columns: 1fr;
+  }
+}

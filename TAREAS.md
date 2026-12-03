@@ -211,7 +211,55 @@
 
 ---
 
-## 🧪 FASE 9 — Pruebas, Verificación y Despliegue
+## ⚡ FASE 9 — API Consolidada y Acceso Rápido de Exportación Docente
+
+- [x] **Backend (`server/routes/docentes.js`):** Crear endpoint único de consulta masiva `GET /api/docentes/horarios_exportacion`:
+  - [x] Retornar listado completo de docentes (`id`, `nombre`, `apellido`, `cedula`) ordenado por apellido y nombre
+  - [x] Retornar configuración de `turnos` y bloques horarios (`horarios_turno`)
+  - [x] Retornar todas las clases asignadas en `horario_grupo` con detalle de grupo, nivel, turno, asignatura y `orden_dupla`
+  - [x] Retornar asignaciones `asignacion_docente` para asociar grupos, niveles y turnos incluso antes de completar la grilla
+  - [x] Retornar registros de ocupación externa (`disponibilidad_docente` con `ocupado = TRUE`)
+- [x] **Integración en Shell (`dashboard.html`):**
+  - [x] Vincular el script `js/exportar.js` en `dashboard.html` después de `js/ui.js`
+  - [x] Incorporar botón compacto `Exportar Horarios Docentes` en la barra superior (`.topbar`) junto al estado del servidor para acceso en 1 clic desde cualquier módulo
+
+---
+
+## 🪟 FASE 10 — Ventana Modal de Selección y Filtros Multicriterio
+
+- [x] **Estructura del Modal (`js/exportar.js` + `css/estilos.css`):**
+  - [x] Crear componente modular `Exportar` con apertura de ventana modal (`.modal-overlay` / `.modal-card` ampliada) y cierre con Escape o clic externo
+  - [x] Construir índice en memoria por docente con sus grupos, niveles, turnos, total de horas asignadas y cadena de búsqueda normalizada (sin tildes ni distinción de mayúsculas)
+- [x] **Filtros Rápidos y Combinables:**
+  - [x] Buscador de texto instantáneo en tiempo real por **cédula, nombre, apellido, grupos, niveles y turnos**
+  - [x] Selectores desplegables acumulativos por **Turno**, **Nivel** y **Grupo** (acotado dinámicamente según turno/nivel)
+  - [x] Opción rápida `Solo docentes con clases asignadas` para filtrar docentes sin horas cargadas
+- [x] **Selección Ágil de Docentes:**
+  - [x] Lista scrolleable con filas clicables completas (checkbox, `Apellido, Nombre`, `C.I.`, badges de turnos/grupos y total de horas)
+  - [x] Botones de selección masiva en un clic: `Seleccionar todos` (sobre los resultados filtrados visibles) y `Limpiar selección`
+  - [x] Contador en vivo de docentes seleccionados respecto a visibles y totales
+
+---
+
+## 📊 FASE 11 — Motor de Exportación Masiva (Excel y PDF)
+
+- [x] **Configuración de Salida en el Modal (`js/exportar.js`):**
+  - [x] Selector de disposición para Excel: *Una pestaña por docente* o *Todos en una sola hoja continua*
+  - [x] Opción para incluir o excluir ocupación externa (`disponibilidad_docente`) en las celdas libres
+- [x] **Generación de Archivo Excel (`.xlsx`) con SheetJS (`XLSX`):**
+  - [x] Generar grilla semanal por turno activo del docente (Lunes a Viernes × `horarios_turno`), cabecera con datos personales y resumen de horas
+  - [x] Sanitizar nombres de hojas (`: \ / ? * [ ]`), limitar a 31 caracteres y resolver colisiones de nombres duplicados automáticamente
+  - [x] Ajustar anchos de columna y generar descarga directa con nombre descriptivo e indicador `UI.mostrarToast`
+- [x] **Plantilla de Impresión / PDF Multipágina (`window.print()`):**
+  - [x] Generar vista de impresión A4 con salto de página (`page-break-after: always`) por cada docente seleccionado
+  - [x] Incluir cabecera institucional, resumen de horas, grilla por turno y bloque de firmas
+- [x] **Validaciones y Seguridad:**
+  - [x] Deshabilitar botones de exportación cuando haya `0` docentes seleccionados
+  - [x] Escapar todo contenido dinámico (`_esc`) en el DOM del modal y en el HTML de impresión
+
+---
+
+## 🧪 FASE 12 — Pruebas, Verificación y Despliegue
 
 - [ ] Prueba del flujo integral de trabajo:
   - [ ] Login → Configuración básica (Nivel, Turno, Grupo, Materia)
@@ -219,7 +267,7 @@
   - [ ] Carga de disponibilidad externa por docente
   - [ ] Asignación de docentes a grupos (incluyendo materias en dupla)
   - [ ] Armado interactivo del horario semanal y resolución de conflictos
-  - [ ] Exportación a `.xlsx` e impresión en PDF
+  - [ ] Exportación a `.xlsx` e impresión en PDF (individual por grupo/docente y exportación masiva con filtros)
 - [ ] Verificación de rendimiento de consultas con volumen real de docentes y grupos
 - [ ] Revisión de contraste y legibilidad visual en pantallas de proyección o monitores de baja resolución
 - [ ] Guía de usuario e instrucciones de puesta en marcha local documentadas
@@ -227,5 +275,5 @@
 ---
 
 **Progreso del Proyecto:**
-- **Fases 1 a 8:** ✅ Completadas al 100%
-- **Fase 9:** 🟡 En proceso de verificación y pruebas finales
+- **Fases 1 a 11:** ✅ Completadas al 100%
+- **Fase 12:** 🟡 En proceso de verificación y pruebas finales

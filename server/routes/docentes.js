@@ -16,6 +16,83 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/docentes/horarios_exportacion — Datos consolidados para exportación masiva
+router.get('/horarios_exportacion', async (req, res) => {
+  try {
+    const [
+      rDocentes,
+      rTurnos,
+      rHorariosTurno,
+      rClases,
+      rAsignaciones,
+      rOcupacionExterna
+    ] = await Promise.all([
+      db.query('SELECT id, nombre, apellido, cedula FROM docentes ORDER BY apellido, nombre'),
+      db.query('SELECT id, nombre FROM turnos ORDER BY id'),
+      db.query('SELECT id, id_turno, numero_hora, hora_inicio, hora_fin FROM horarios_turno ORDER BY id_turno, numero_hora'),
+      db.query(`
+        SELECT hg.id AS id_horario,
+               hg.id_grupo,
+               hg.dia_semana,
+               hg.numero_hora,
+               hg.orden_dupla,
+               da.id_docente,
+               g.numero AS grupo_numero,
+               g.id_nivel,
+               n.nombre AS nivel_nombre,
+               g.id_turno,
+               t.nombre AS turno_nombre,
+               CONCAT(n.nombre, g.numero) AS grupo_nombre,
+               a.id AS id_asignatura,
+               a.nombre AS asignatura_nombre
+        FROM horario_grupo hg
+        JOIN grupos             g  ON g.id  = hg.id_grupo
+        JOIN niveles            n  ON n.id  = g.id_nivel
+        JOIN turnos             t  ON t.id  = g.id_turno
+        JOIN asignacion_docente ad ON ad.id = hg.id_grupo_docente
+        JOIN docente_asignatura da ON da.id = ad.id_docente_asignatura
+        JOIN asignaturas        a  ON a.id  = ad.id_asignatura
+        ORDER BY da.id_docente, g.id_turno, hg.dia_semana, hg.numero_hora, hg.orden_dupla
+      `),
+      db.query(`
+        SELECT DISTINCT
+               da.id_docente,
+               g.id AS id_grupo,
+               g.numero AS grupo_numero,
+               g.id_nivel,
+               n.nombre AS nivel_nombre,
+               g.id_turno,
+               t.nombre AS turno_nombre,
+               CONCAT(n.nombre, g.numero) AS grupo_nombre
+        FROM asignacion_docente ad
+        JOIN docente_asignatura da ON da.id = ad.id_docente_asignatura
+        JOIN grupos             g  ON g.id  = ad.id_grupo
+        JOIN niveles            n  ON n.id  = g.id_nivel
+        JOIN turnos             t  ON t.id  = g.id_turno
+        ORDER BY da.id_docente, n.nombre, g.numero
+      `),
+      db.query(`
+        SELECT id, id_docente, id_turno, dia_semana, numero_hora
+        FROM disponibilidad_docente
+        WHERE ocupado = TRUE
+        ORDER BY id_docente, id_turno, dia_semana, numero_hora
+      `)
+    ]);
+
+    res.json({
+      docentes:          rDocentes.rows,
+      turnos:            rTurnos.rows,
+      horarios_turno:    rHorariosTurno.rows,
+      clases:            rClases.rows,
+      asignaciones:      rAsignaciones.rows,
+      ocupacion_externa: rOcupacionExterna.rows,
+    });
+  } catch (error) {
+    console.error('Error al obtener datos de exportación de docentes:', error);
+    res.status(500).json({ error: 'Error al obtener horarios consolidados de docentes' });
+  }
+});
+
 // GET /api/docentes/:id — Un docente por ID
 router.get('/:id', async (req, res) => {
   try {

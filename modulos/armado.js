@@ -328,7 +328,7 @@ window.Modulo_armado = (() => {
             </h4>
             <div class="armado-docentes-lista">
               ${docentes.map(doc => `
-                <div class="armado-docente-item" data-docente-id="${doc.id}" data-asig-id="${doc.id_asignatura}">
+                <div class="armado-docente-item" data-docente-id="${doc.id}" data-asig-id="${doc.id_asignatura}" data-cedula="${_esc(doc.cedula)}">
                   <div class="armado-docente-info">
                     <span class="armado-docente-nombre">${_esc(doc.apellido)}, ${_esc(doc.nombre)}</span>
                     <span class="armado-docente-meta">
